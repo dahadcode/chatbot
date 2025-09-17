@@ -1,4 +1,6 @@
 import type { Message } from "@shared/schema";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 interface MessageBubbleProps {
   message: Message;
@@ -40,9 +42,11 @@ export function MessageBubble({ message }: MessageBubbleProps) {
         </div>
         <div className="flex-1">
           <div className="bg-card border border-border rounded-2xl rounded-bl-md px-4 py-3 shadow-sm">
-            <p className="text-sm leading-relaxed whitespace-pre-wrap" data-testid="message-content">
-              {message.content}
-            </p>
+            <div className="text-sm leading-relaxed prose prose-sm dark:prose-invert max-w-none" data-testid="message-content">
+              <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                {message.content}
+              </ReactMarkdown>
+            </div>
           </div>
           <div className="flex justify-start mt-1">
             <span className="text-xs text-muted-foreground" data-testid="message-timestamp">
